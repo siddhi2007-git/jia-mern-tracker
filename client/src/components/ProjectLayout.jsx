@@ -23,7 +23,9 @@ export default function ProjectLayout() {
       setProject(projRes.data);
       setSprints(sprintRes.data);
     } catch (err) {
-      toast.error('Failed to load project');
+      const msg = err.response?.data?.message || 'Failed to load project';
+      toast.error(msg);
+      console.error('Project load error:', err.response?.data || err.message);
     } finally {
       setLoading(false);
     }
